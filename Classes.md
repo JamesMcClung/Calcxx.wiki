@@ -87,3 +87,8 @@ u.dot(w) // error, unless we provide an implicit cast from vector3 to vector
 w.dot(u) // 2
 ```
 
+```
+cast<set<#>, #>(s) = {
+    
+}
+```
