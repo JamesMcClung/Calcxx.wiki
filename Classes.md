@@ -52,7 +52,7 @@ Building off of the `vector` example above, let's define a new class `unitVector
 class unitVector :sub vector {
     theta: real // a unit vector in two dimensions is characterized entirely by its argument
 
-    x: map<void, real> // redeclare x and y
+    x: map<void, real> // redeclare x and y to be voidmaps
     y: map<void, real>
 
     x() = cos(theta)
@@ -89,6 +89,6 @@ w.dot(u) // 2
 
 ```
 cast<set<#>, #>(s) = {
-    
+
 }
 ```
