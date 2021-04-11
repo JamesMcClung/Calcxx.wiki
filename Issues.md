@@ -94,30 +94,36 @@ class box3<read Tr, write Tw> {
 
     tfwr: map<Tw, Tr>
     tfrw: map<Tr, Tw>
-    
-    doSomething: map<void, void>
-    doSomething() = x, y = tfwr(y), tfrw(x) // implicit casting to void
 }
 
-ccbox = box3<complex, complex>(i, 1, z ~> z-1, z ~> z+1)
+ccbox = box3<complex, complex>(...)
 qrbox: box3<quaternion, real>
 qrbox = ccbox // should be valid, according to reasoning above
 // rqbox: box3<real, quaternion> is not a valid subtype to begin with
 
-r: real
-r = 5
+tfrq: map<real, quaterion>          // map that permits reals, yields quaternions
+tfqr: map<quaternion, real>         // map that permits quaternions, yields reals
+tfrq, tfqr = ...
+qrbox.tfwr                          // map that ostensibly permits reals, yields quaternions (but actually is complex -> complex)
+qrbox.tfrw                          // map that ostensibly permits quaternions, yields reals (but actually is complex -> complex)
 
-qrbox.tfwr = a: real ~> a+j         // ostensibly fine, since qrbox.tfwr is believed to be map<real, quaternion>
-qrbox.doSomething()                 // error:  this set x = tfwr(y) = y + j :: quaternion, but x is complex
+// What can we do with tfwr (real -> quaternion)?
 
-qrbox.tfrw = a: quaternion ~> 5     // ostensibly fine, since qrbox.tfrw is believed to be map<quaternion, real>
-qrbox.doSomething()                 // no problems arise
+qrbox.tfwr = tfqr                   // valid, no error
+qrbox.tfwr = tfrq                   // valid, ERROR
 
-tfrq: map<real, quaterion>
-tfrq = qrbox.tfrw                   // qrbox.tfrw is actually a map<complex, complex>, which is fine
+// tfqr = qrbox.tfwr                // invalid, would error
+tfrq = qrbox.tfwr                   // valid, no error
 
-tfqr: map<quaternion, real>
-tfqr = qrbox.tfwr                   // error: qrbox.tfwr is actually a map<complex, complex>
+// What can we do with tfrw (quaternion -> real)?
+
+qrbox.tfrw = tfqr                   // valid, no error
+// qrbox.tfrw = tfrq                // invalid, would error
+
+tfqr = qrbox.tfrw                   // valid, ERROR
+tfrq = qrbox.tfrw                   // valid, no error
 ```
 
-What are we allowed to do with `tfwr` and `tfrw`? Apparently `tfwr` can be neither read nor written.
+What are we allowed to do with `tfwr` and `tfrw`? Runtime errors only arise if we allow `tfwr` to be written, or for `tfrw` to be read. So we can safely allow `tfwr` to be _read_ and `tfrw` to be _written_.
+
+This is regretably complicated, but it allows for maps to be polymorphic, which is crucial to my vision for this language.

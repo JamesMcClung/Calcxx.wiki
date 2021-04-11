@@ -72,23 +72,19 @@ A class can be a subtype of multiple other classes, as in `class foo sub: bar, b
 # Supertypes
 
 Unlike in most other languages, classes can explicitly be _supertypes_ of other classes. Further continuing the vector example, we might have
-```
+```java
 class vector3 :super vector {
     z: real
     default z = 0
     
-    dot: map<vector3, real>
-    dot(v) = v.x * x + v.y * y + v.z * z
+    dot = v: vector3 ~> v.x * x + v.y * y + v.z * z :: real // dot is now map<vector3, real>
 }
 
 u = vector(1, 3)
 w = vector3(-1, 1, 5)
-u.dot(w) // error, unless we provide an implicit cast from vector3 to vector
+u.dot(w) // error, unless we provide an implicit cast from vector3 to vector, which is bad
 w.dot(u) // 2
+(u :: vector3).dot(w) // we expect this to be valid, but error
 ```
 
-```
-cast<set<#>, #>(s) = {
-
-}
-```
+solution: supertyping is done by safe implicit casting?
