@@ -7,7 +7,7 @@ Each object has a "type" describing what it is. For example, the type of `3.14` 
 - `quaternion`: quaternion numbers
 - `list<type>`: a variable-length array of the specified type
 - `set<type>`: sets containing elements of the specified type
-- `map<^type1, type2>`: maps with a domain of `type1` and codomain of `type2`
+- `map<type1, type2>`: maps with a domain of `type1` and codomain of `type2`
 - `tensor<dim1, ..., dimN; type>`: tensors with the specified dimensions and elements of the specified type
 - `tuple<type1, ..., typeN>`: tuples where each element is of the specified type
 - `symbol<type>`: used to define constants like pi
@@ -23,8 +23,8 @@ Types can be parametrized by non-types as well. For example, `tensor<3; R>` is a
 Some types may qualify as other types. A `real` is a `complex`, and a `complex` is in turn a `quaternion`. Other user-defined types (see [[classes]]) may have similar relations.
 
 In Calcxx, subtyping can "distribute" across type parametrization. If type `foo<bar>` describes a type 
-
- Non-type parameters must be equal for a parametrized type to be a subtype of anoter type. So for example, `tensor<2, 2; real>` is a subtype of `tensor<2, 2; complex>` but not of `tensor<3, 3; real>`. However, `map<^complex, real>` is __not__ a subtype of `map<quaternion, real>`! This is indicated by the caret `^` in the definition of `map`, meaning that the reverse ordering is to be used: `map<complex>, real>` is a subtype of `map<real, real>`.
+<!-- TODO -->
+Non-type parameters must be equal for a parametrized type to be a subtype of anoter type. So for example, `tensor<2, 2; real>` is a subtype of `tensor<2, 2; complex>` but not of `tensor<3, 3; real>`. However, `map<^complex, real>` is __not__ a subtype of `map<quaternion, real>`! This is indicated by the caret `^` in the definition of `map`, meaning that the reverse ordering is to be used: `map<complex>, real>` is a subtype of `map<real, real>`.
 
 
 # Implicit Casting

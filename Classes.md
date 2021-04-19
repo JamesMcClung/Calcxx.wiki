@@ -3,7 +3,7 @@ A class is a [[type|Types]] with customizable properties.
 # Defining a Class
 
 Consider the following example and demonstration of a class:
-```
+```java
 class vector {
     x: real
     y: real
@@ -15,7 +15,6 @@ class vector {
     .polar(r, theta) = vector(r*cos(theta), r*sin(theta))
 }
 
-// let's try it out!
 u = vector(1, 2)
 v = vector.polar(1, \pi) // equivalent to v = vector(-1, 0)
 u.dot(v) // returns -1
@@ -48,7 +47,7 @@ Static fields can be used as 'alternative' constructors, as `.polar` exemplifies
 
 Building off of the `vector` example above, let's define a new class `unitVector`:
 
-```
+```java
 class unitVector :sub vector {
     theta: real // a unit vector in two dimensions is characterized entirely by its argument
 

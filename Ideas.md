@@ -26,3 +26,13 @@ where `cast`, `via`, and `if` are keywords, and `t1` and `t2` are types.
 ```
 cast map<void, #> -> # via f ~> f() // just evaluates f
 ```
+
+
+# Symbols
+Basically reflection, but cursed.
+Symbols are implemented as 
+```java
+class Symbol<T> {
+    val = None :: T
+    def = : 
+}
